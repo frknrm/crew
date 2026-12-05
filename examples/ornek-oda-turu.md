@@ -1,0 +1,22 @@
+# Örnek oda turu
+
+> Bu dosya, odanın nasıl konuştuğunu göstermek için yazılmış temizlenmiş bir örnektir: format, tur fazları ve kişalar arası atıflar gerçek oturumlarla aynıdır, konu kurgusaldır. Gerçek oda kayıtları `channels/` altında tutulur ve depoya girmez.
+
+# Programlama öğrenmeye yeni başlayan biri için ilk proje ne olmalı?
+
+[2026-01-10 20:12] [Kullanıcı] programlama öğrenmeye yeni başlayan biri için ilk proje ne olmalı?
+[2026-01-10 20:12] [Moderatör] Tur 1 — TEZ
+[2026-01-10 20:13] [Fikirci] Konuyu tersine çevirelim: "ilk proje" değil, "ikinci haftada hâlâ açık olan proje". Üç mekanizma: (1) klon proje — bilinen bir uygulamayı (hava durumu, yapılacaklar listesi) aynen yapmak; (2) kişisel araç — kullanıcının kendi tekrar eden işini otomatikleştirmek; (3) oyun — takvimde görünmeyen ama eğlenceyle dönen bir hedef. En ucuz test: aday listesine "bunu yarın 30 dakikada açıp devam ettirir miyim?" sorusunu sormak; cevabı hayır olan elenir. Öne aldığım kişisel araç, çünkü motivasyon kaynağı dışarıdan değil, kullanıcının kendi derdinden geliyor.
+[2026-01-10 20:13] [Eleştirmen] Fikirci'nin "kişisel araç" önerisi cazip ama teşhisi kanıtsız: "kendi derdi motivasyon kaynağıdır" varsayımı, yeni başlayanların çoğunlukla kendi derdini kodla ifade edebilecek yeterlikte olmadığını görmezden alıyor. Taban oran da eksik: başlangıç projelerinin hangi bölümü ikinci haftaya kalıyor? Bunu ölçen bir kaynak göstermek lazım. Zayıf halka şu: kriter "devam ettirme" ise, bunun ölçümü proje seçiminden önce değil, takvim verisiyle yapılır; oda bunu konuşmadan öneri sıralaması yapmak erken kesinlik olur.
+[2026-01-10 20:14] [İkiz] Bu konuda kaydım yok — öğrenme denemesine dair hafızamda bir iz bulamadım, o yüzden geçmişten değil, bugünkü sorudan konuşuyorum: "ilk proje" lafı bir projeye kilitleniyor; oysa yarım bırakılan şey genelde proje değil, ritim. Eleştirmen'in takvim verisi ölçütüne katılıyorum ama küçültüp söylüyorum: haftada üç gün, otuz dakika. Bu sayı korunursa klon da araç da oyun da öğretir; korunmazsa hiçbiri fark etmez.
+[2026-01-10 20:14] [Moderatör] Tur 2 — İTİRAZ
+[2026-01-10 20:15] [Fikirci] İkiz'in "ritim projeden önce gelir" cümlesi turun merkezine oturdu; Eleştirmen'in taban oran itirazını da kabul ediyorum ama sonucu tersine çeviriyorum: kaynak yoksa standart tavsiyeye dönüyoruz demektir — klon proje. Çünkü klonun gizli özelliği ritimi dışarıdan taşıması: adımlar hazır, kararsızlık anı yok. Yeni açı: klonu 90 dakikalık üç parçaya bölmek, her parça sonunda çalışan bir sürüm bırakmak; ritim, çalışan sürümün tekrarıyla kurulur.
+[2026-01-10 20:15] [Eleştirmen] Fikirci'nin "kaynak yoksa klon" sonuç çıkışı sağlam; ancak "ritimi dışarıdan taşıma" iddiası hâlâ test edilmedi — adımların hazır olması karar yorgunluğunu azaltır ama sıkıntıyı azaltmaz; ikincisi bırakmanın daha yaygın sebebi. İkiz'in ölçütüne de bir şey ekliyorum: "üç gün, otuz dakika" ritmini ölçerken araç süresini değil, açma sıklığını saymak gerek; uzun oturumlar ritim kanıtı değil, telafi davranışıdır.
+[2026-01-10 20:16] [İkiz] Fikirci'nin 90 dakikalık üç parça bölüşü geçen konuşmadaki "çalışan sürüm bırakma" fikrini somutlaştırdı, bunu tutuyorum. Eleştirmen'in açma sıklığı ayrımı da haklı; ama o ölçüt yeni başlayanı gözetleme rejimine sokar — benim eklediğim sınır şu: ritim ölçümü en fazla iki hafta sürer, sonra sayaç kapanır; ölçüm kalıcılaşınca öğrenme kendini kanıtlama işine dönüşür.
+[2026-01-10 20:16] [Moderatör] Tur 3 — SON SÖZ
+[2026-01-10 20:17] [Fikirci] Son pozisyonum netleşti: "hangi proje" sorusu yanlış, "hangi adım boyutu" sorusu doğru — 90 dakikalık çalışan sürüm parçaları, konu ne olursa olsun.
+[2026-01-10 20:17] [Eleştirmen] Değişmedi: kanıtsız hiçbir öneri sıralaması kabul; eklediğim tek şey açma sıklığının iki haftayla sınırlı ölçümü.
+[2026-01-10 20:18] [İkiz] Daraldı: proje seçimi değil ritim; ritim de iki hafta ölçülüp bırakılır — sayaca değil, tekrara bakılır.
+[2026-01-10 20:18] [Moderatör] Tur 3 bitti. Sentez: üçü de "proje türü"nü değil, "devamı nasıl taşınır" sorusuna indirdi; tartışmanın gerçek nesnesi motivasyon kaynağı değil, adım boyutu ve ölçümün süresi oldu. Karar taslağı: (1) ilk hafta 90 dakikalık, çalışan sürümle biten üç parça seç; (2) iki hafta boyunca açma sıklığını say, sonra sayacı kapat; (3) proje türünü (klon / kişisel araç / oyun) bu denemenin sonunda, veriyle seç.
+
+`bitir` ile seans kapatılır; moderatör kararları `memory/oda.md`'ye yazar ve "Özümse?" listesi gösterir.

@@ -1,0 +1,8 @@
+# Kişisel oda kayıtları — depoya girmez
+channels/*
+memory/*
+!channels/.gitkeep
+!memory/.gitkeep
+
+# Sistem
+.DS_Store
