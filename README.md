@@ -1,101 +1,105 @@
-# Crew — yapay zekâ fikir odası
+# Crew — AI idea room
 
-Tek moderatör ve 13 persona ajanından oluşan, OpenCode üzerinde çalışan bir "fikir odası": bir konu yazarsın, personalar sırayla ve birbirine itiraz ederek 3 tur tartışır, karar taslağı çıkarır. Prompt tabanlıdır; kod içermez.
+🇹🇷 [Türkçe README](README.tr.md)
 
-**English TL;DR:** Crew is a prompt-only "idea room" for [OpenCode](https://opencode.ai): a moderator agent orchestrates 13 persona agents (a critic, a motivator, an idea machine, a memory persona called İkiz, plus free-role characters like Jobs, Feynman, Munger, Rams, Watts and Sokrates) through a 3-turn structured debate (thesis → objection → final word) and writes the transcript and session decisions to files. The room speaks Turkish; persona files are self-contained prompts you can adapt.
+Crew is a prompt-only "idea room" that runs on [OpenCode](https://opencode.ai). You post a topic; one moderator agent and 13 persona agents debate it in three structured turns (thesis → objection → final word), then write a decision draft. The personas argue with each other by name rather than taking turns in isolation.
 
-## Ne bu, ne değil?
+The room itself speaks Turkish. The persona files are self-contained prompts, so you can translate or adapt them to your own language and needs.
 
-**Bu:** çalışan bir oda düzeni. Moderatör; konuşmacı sırasını, tur fazlarını, oda kaydını (`channels/`), persona hafızasını (`memory/`) ve oturum kararlarını yönetir. Personalar yalnız konuşur, dosya yazmaz.
+## What it is, and what it isn't
 
-**Bu değil:** bir kütüphane veya ürün. Kod yok; çıktısı, dosyalara yazılan sohbet kayıtlarıdır. Kart görünümü OpenChamber arayüzünü hedefler; standart OpenCode'da cevaplar düz markdown gelir.
+**It is:** a working room layout. The moderator manages speaker order, turn phases, the room transcript (`channels/`), persona memory (`memory/`) and session decisions. Personas only speak; they never write files.
 
-## Nasıl çalışır?
+**It isn't:** a library or a product. There is no code; the output is the transcript written to files. The card view targets the OpenChamber UI; in standard OpenCode, replies arrive as plain Markdown.
 
-- Her tur üç faza bölünür: **TEZ** (ilk pozisyon), **İTİRAZ** (öncekine adıyla itiraz/geliştirme), **SON SÖZ** (tek cümlelik pozisyon).
-- Konuşmacılar tek tek çağrılır; her persona **taze bir alt oturumda** konuşur, prompt'una odanın son 12 mesajı kelimesi kelimesine eklenir.
-- Her cevap en az bir önceki konuşmacıya adıyla atıf yapmak zorundadır; aynı testi iki kez önermek yasak.
-- Persona cevaplarının sonunda `DURUŞ: <pozisyon> | EMİNİLİK: <yüksek|orta|düşük>` satırı olur; `HAFIZA:` satırı varsa moderatör bunu o persona'nın hafıza dosyasına tarihli madde olarak yazar.
-- İkiz (çekirdek) kullanıcının geçmişini hatırlatır: hafızada kayıt yoksa **uydurmadan** "Bu konuda kaydım yok" der.
-- Oturum `bitir` ile kapanır; moderatör kararları `memory/oda.md`'ye yazar ve second-brain'e yazılmaya değer maddeleri "Özümse?" listesi olarak onaya sunar (onaysız hiçbir hafıza aracına yazmaz).
+## How it works
 
-## Kurulum
+- Each turn has three phases: **THESIS** (first position), **OBJECTION** (answer to earlier speakers by name, challenge or build on them), and **FINAL WORD** (a one-sentence position).
+- Speakers are called one at a time. Each persona speaks in a **fresh sub-session**, and the last 12 room messages are added verbatim to its prompt.
+- Every reply must reference at least one earlier speaker by name, and the same test may not be proposed twice.
+- Persona replies end with a line `DURUŞ: <position> | EMİNLİK: <high|medium|low>` (stance | confidence). If a `HAFIZA:` line is present, the moderator stores it as a dated entry in that persona's memory file.
+- İkiz (the core memory persona) reminds the user of their own past. If nothing is on record, it says so instead of making things up.
+- A session closes with `bitir` (finish). The moderator writes the decisions to `memory/oda.md` and presents the worth-keeping items as an "Özümse?" (absorb?) list for approval. Nothing is written to any memory tool without your approval.
 
-1. Bu depoyu klonla.
-2. Klasörü OpenCode'da aç — proje ajanları `.opencode/agents/` altında otomatik yüklenir; varsayılan ajan `moderator`'dur.
-3. Model: persona dosyalarındaki `model:` satırları ve moderatörün çağrıları tek bir model adına bağlıdır. Kendi erişebildiğin bir modelle değiştir (hepsi aynı olsun).
-4. (Opsiyonel) İkiz'in derin hafızası için second-brain MCP kuruluysa onu kullanır; kurulu değilse `memory/ikiz.md` yerel dosyasıyla çalışır.
-5. (Opsiyonel) OpenChamber kullanıyorsan persona cevapları kart olarak düşer; kullanmıyorsan moderatör otomatik düz markdown'a döner.
+## Setup
 
-Hepsi bu. `channels/` ve `memory/` boş gelir; ilk konuyla birlikte oluşur.
+1. Clone this repository.
+2. Open the folder in OpenCode. Project agents in `.opencode/agents/` load automatically; the default agent is `moderator`.
+3. Model: the `model:` lines in the persona files and the moderator's calls are tied to a single model name. Change them to a model you have access to (keep them all the same).
+4. (Optional) If the second-brain MCP is installed, İkiz uses it for deep memory. Otherwise İkiz works from the local file `memory/ikiz.md`.
+5. (Optional) If you use OpenChamber, persona replies appear as cards. Without it, the moderator falls back to plain Markdown.
 
-## Kullanım
+That's all. `channels/` and `memory/` start empty and fill up as you run sessions.
 
-| Yazdığın | Ne olur |
+## Usage
+
+Commands are typed in Turkish, as the room is Turkish-speaking:
+
+| You type | What happens |
 |---|---|
-| (düz bir konu) | Yeni oturum: moderatör konuyu seçilen 3-4 çekirdeğe dağıtır |
-| `@hepsi` | 5 çekirdek sırayla: Eleştirmen, Motivasyon, Fikirci, Jobs, İkiz |
-| `@fikirci`, `@munger`, ... | Yalnız o persona, tek çağrı |
-| `devam` | Sonraki tur |
-| `bitir` / `özet` | Oturum kapanır; kararlar `memory/oda.md`'ye yazılır, "Özümse?" listesi gelir |
-| `1`, `1,3`, `hepsini özümse` | Onayladığın maddeler hafıza aracına kaydedilir |
-| `hayır` / `özümseme` | Hiçbir şey kaydedilmez |
+| (a plain topic) | New session: the moderator assigns the topic to 3–4 core members |
+| `@hepsi` ("@everyone") | All 5 core members in order: Eleştirmen (critic), Motivasyon (motivator), Fikirci (idea generator), Jobs, İkiz |
+| `@fikirci`, `@munger`, ... | Only that persona, a single call |
+| `devam` ("continue") | Next turn |
+| `bitir` / `özet` ("finish" / "summary") | Session closes; decisions are written to `memory/oda.md` and the "Özümse?" list appears |
+| `1`, `1,3`, `hepsini özümse` ("absorb all") | Approved items are saved to the memory tool |
+| `hayır` / `özümseme` ("no" / "don't absorb") | Nothing is saved |
 
-Kadro: **çekirdek 5** (Eleştirmen, Motivasyon, Fikirci, Jobs, İkiz) + **yedek 8** (Esprici, Feynman, Munger, Rams, Watts, Sokrates, Pragmatist, Tarihçi). Rolleri, tonları ve renkleri `team.md`'de tablo halinde dökümlenir; Esprici çekirdek değildir, yalnız `@esprici` ile veya tur başına tek yedek misafir olarak çağrılır.
+Roster: **core 5** (Eleştirmen, Motivasyon, Fikirci, Jobs, İkiz) + **reserve 8** (Esprici, Feynman, Munger, Rams, Watts, Sokrates, Pragmatist, Tarihçi). Roles, tones and colors are tabulated in `team.md`. Esprici (the joker) is not a core member; it is called only via `@esprici` or as one reserve guest per turn.
 
-## Dosya düzeni
+## File layout
 
 ```
-AGENTS.md                      oda kuralları (önce bunu oku)
-team.md                        kadro defteri: 13 persona, alias'lar, kaynaklar
-opencode.json                  varsayılan ajan: moderator
-.opencode/agents/moderator.md  moderatörün tam protokolü
-.opencode/agents/*.md          13 persona tanımı (kaynak+lisans yorumu her dosyanın başında)
-channels/                      oda kayıtları: konu başına YYYY-MM-DD-<slug>.md (depoya girmez)
-memory/                        persona başına hafıza + oda.md seans kararları (depoya girmez)
-examples/                      örnek oda turu ve örnek hafıza dosyası
-docs/ab-test-notu.md           taze vs kalıcı alt oturum ölçümü
+AGENTS.md                      room rules (read this first)
+team.md                        roster: 13 personas, aliases, sources
+opencode.json                  default agent: moderator
+.opencode/agents/moderator.md  full moderator protocol
+.opencode/agents/*.md          13 persona definitions (source + license comment at the top of each)
+channels/                      room transcripts: one file per topic, YYYY-MM-DD-<slug>.md (not committed)
+memory/                        per-persona memory + oda.md session decisions (not committed)
+examples/                      a sample room turn and a sample memory file
+docs/ab-test-notu.md           fresh vs persistent sub-session measurements
 ```
 
-## Örnek
+## Example
 
-`examples/ornek-oda-turu.md`, kendi kullanım biçimimi fikir vermesi için eklediğim temizlenmiş bir oturum: format ve tur fazları gerçek odanın aynısı, konusu kurgusaldır, kişisel konu ve kayıtlar ayıklanmıştır. `examples/ornek-hafiza-elestirmen.md` ise `memory/<ajan>.md` dosyalarının biçimini gösterir.
+`examples/ornek-oda-turu.md` is a sanitized session that shows the format and turn phases of a real room. The topic is fictional; personal content and records have been removed. `examples/ornek-hafiza-elestirmen.md` shows the format of a `memory/<agent>.md` file.
 
-Gerçek oda kayıtlarınız (kendi fikirleriniz, oturum kararlarınız, İkiz'in gözlemleri) `channels/` ve `memory/` altında kalır; `.gitignore` bu iki klasörü depoya almaz.
+Your real room records (your ideas, session decisions, İkiz's observations) stay in `channels/` and `memory/`. `.gitignore` keeps both folders out of the repository.
 
-## Ölçüm: taze mi, kalıcı mı?
+## Measurement: fresh or persistent?
 
-Personaları her turda taze alt oturumda mı, kalıcı oturumda mı çağırmak iyi? Aynı konuda tek değişkenli A/B denemesi yaptık; süre, token, maliyet ve sohbet-hissi ölçümleri `docs/ab-test-notu.md`'de. Kısa sonuç: taze çağrı varsayılan; kalıcı oturum ~%45 daha ucuz ama yarım cevap riski taşıyor.
+Is it better to call personas in a fresh sub-session every turn, or in a persistent session? We ran a single-variable A/B test on the same topic; time, token, cost and conversation-feel measurements are in `docs/ab-test-notu.md`. Short version: fresh calls are the default. A persistent session is about 45% cheaper but carries a risk of half-finished answers.
 
-## AI ajanları için
+## For AI agents
 
-Bu depoyu bir ajan olarak okuyorsan sıra şu:
+If you are an agent reading this repository, read in this order:
 
-1. `AGENTS.md` — oda kuralları ve personaların uyması gereken sözleşme.
-2. `.opencode/agents/moderator.md` — orkestrasyon protokolünün tamamı (durum dosyası biçimi, çağrı şablonu, mesaj sınıflandırma).
-3. `.opencode/agents/<persona>.md` — ilgilendiğin persona'nın kimlik, ses ve çıktı sözleşmesi.
-4. `examples/ornek-oda-turu.md` — biçim, iş başında.
+1. `AGENTS.md` — room rules and the contract personas must follow.
+2. `.opencode/agents/moderator.md` — the full orchestration protocol (state file format, call template, message classification).
+3. `.opencode/agents/<persona>.md` — identity, voice and output contract of the persona you're interested in.
+4. `examples/ornek-oda-turu.md` — the format, in action.
 
-Kurallar çelişirse daha yakın dosya geçerlidir: persona dosyası > `AGENTS.md` > bu README.
+If rules conflict, the closer file wins: persona file > `AGENTS.md` > this README.
 
-## Kaynaklar
+## Sources
 
-Persona dosyaları sıfırdan yazılmadı; başındaki `<!-- Kaynak: ... -->` yorumunda her birinin dayanağı tek tek yazar:
+Persona files were not written from scratch. The `<!-- Kaynak: ... -->` (source) comment at the top of each one lists its basis:
 
-- [jacob-bd/the-ai-counsel](https://github.com/jacob-bd/the-ai-counsel) — `backend/personas.py` (MIT): Eleştirmen, Motivasyon, Fikirci, Pragmatist, Tarihçi ve İkiz'in karşı-görüş deseni.
+- [jacob-bd/the-ai-counsel](https://github.com/jacob-bd/the-ai-counsel) — `backend/personas.py` (MIT): Eleştirmen, Motivasyon, Fikirci, Pragmatist, Tarihçi, and the counter-view pattern of İkiz.
 - [alchaincyf/steve-jobs-skill](https://github.com/alchaincyf/steve-jobs-skill) (MIT): Jobs.
 - [0xNyk/council-of-high-intelligence](https://github.com/0xNyk/council-of-high-intelligence) — `agents/council-*.md` (MIT): Feynman, Munger, Rams, Watts, Sokrates.
-- [f/prompts.chat](https://github.com/f/prompts.chat) "Motivational Coach" (CC0): Motivasyon'un ilk iskeleti.
+- [f/prompts.chat](https://github.com/f/prompts.chat) "Motivational Coach" (CC0): the initial skeleton of Motivasyon.
 
-Gerçek kişiler (Jobs, Feynman, Munger, Rams, Watts, Sokrates) serbest roldür — "o olsaydı ne derdi" temsilleridir; uydurma söz gerçek alıntı diye sunulmaz.
+Real people (Jobs, Feynman, Munger, Rams, Watts, Sokrates) are free-role characters — representations of "what would they say". Invented quotes are never presented as real quotations.
 
-## Dürüst notlar
+## Honest notes
 
-- Oda Türkçe konuşur. Persona dosyalarını başka bir dile çevirmek mümkün ama ses kuralları Türkçe ritmine göre yazıldı.
-- Bu, ölçülmemiş bir "felsefe" değil, ölçülmüş bir düzen: çağrı stratejisi A/B ile seçildi, ama oda kalitesinin başlangıç projelerine üstünlüğü gibi iddialar test edilmedi.
-- second-brain olmadan da çalışır; İkiz o zaman yalnız `memory/ikiz.md`'e bakar ve bilgisi o dosyanın büyümesiyle sınırlıdır.
-- Model adları bu yazının tarihteki kurulumuna aittir; kendi kurulumunda tek satırla değiştirilir.
+- The room speaks Turkish. Persona files can be translated into other languages, but their voice rules were written around Turkish rhythm.
+- This is a measured layout, not an untested "philosophy": the call strategy was chosen by A/B testing, but claims such as the room producing better ideas than starting projects alone have not been tested.
+- It works without second-brain; İkiz then only reads `memory/ikiz.md`, and its knowledge is limited to what that file holds.
+- Model names reflect the setup at the time of writing; change them in one line for your own setup.
 
-## Lisans
+## License
 
-[MIT](LICENSE). Persona dosyalarındaki kaynak yorumlarına ve yukarıdaki atıflara dokunmadan yeniden kullanabilirsin.
+[MIT](LICENSE). You may reuse the persona files, keeping the source comments and attributions above intact.
